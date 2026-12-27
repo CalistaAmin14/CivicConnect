@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+*service-account*.json
+serviceAccount*.json
+
+# build output
+dist/
+coverage/
+
+# local photo uploads (dev storage driver)
+server/uploads/
+
+# archives made to share the project (they may contain .env)
+*.zip
+*.rar
+*.7z
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db

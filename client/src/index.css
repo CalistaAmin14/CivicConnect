@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* Design tokens: taken from the street itself.
+   asphalt  = the road        marking = road-marking yellow (the one bold accent)
+   concrete = the pavement    sign    = road-sign blue for links and focus */
+@theme {
+  --font-sans: "Overpass Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-asphalt: #2b3036;
+  --color-asphalt-soft: #3b4249;
+  --color-marking: #f4c20d;
+  --color-marking-deep: #dcaa00;
+  --color-concrete: #edefeb;
+  --color-concrete-deep: #dfe3dc;
+  --color-ink: #20252a;
+  --color-ink-muted: #59616a;
+  --color-sign: #1d5ba6;
+  --color-fixed: #2e7d4f;
+  --color-alert: #b93a22;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-concrete);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sign);
+    outline-offset: 2px;
+  }
+}
+
+/* Dashed lane line, used once on the landing page. */
+@utility lane-marking {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-marking) 0 40px,
+    transparent 40px 72px
+  );
+}
+
+@utility lane-marking-vertical {
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--color-marking) 0 28px,
+    transparent 28px 52px
+  );
+}
+
+/* The page's single motion moment: the example report's timeline checks in step by step. */
+@keyframes tick-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tick-in {
+  animation: tick-in 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick-in {
+    animation: none;
+  }
+}
+
+/* Leaflet (the map library) ships plain CSS outside Tailwind's cascade layers, so it beats
+   Tailwind utilities. These rules are also unlayered and more specific, to put the maps
+   back in our typeface and colours. */
+.cc-map.leaflet-container {
+  font: inherit;
+  background: var(--color-concrete-deep);
+}
+
+.cc-map.leaflet-container a {
+  color: inherit;
+}
+
+.cc-map .leaflet-popup-content-wrapper {
+  padding: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 28px -12px rgb(32 37 42 / 0.45);
+}
+
+.cc-map .leaflet-popup-content {
+  width: 15rem !important; /* Leaflet sets an inline width from the content */
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.cc-map .leaflet-popup-close-button {
+  top: 0.4rem !important;
+  right: 0.4rem !important;
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.92) !important;
+  color: var(--color-ink) !important;
+  font: 700 1.25rem/1.75rem var(--font-sans) !important;
+}
+
+.cc-map .leaflet-marker-icon:focus-visible {
+  outline: 3px solid var(--color-sign);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Groups of reports on the admin map: a numbered circle, with overdue ones in a red badge. */
+.cc-cluster-icon {
+  background: none;
+  border: 0;
+}
+
+.cc-cluster {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-asphalt);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px -4px rgb(32 37 42 / 0.55);
+  cursor: pointer;
+}
+
+.cc-cluster-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-alert);
+  border: 2px solid #fff;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.cc-map .cc-cluster-icon:focus-visible {
+  outline: none;
+}
+
+.cc-map .cc-cluster-icon:focus-visible .cc-cluster {
+  outline: 3px solid var(--color-sign);
+  outline-offset: 2px;
+}
